@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integral por Partes</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#000;
+color:white;
+}
+
+/* Pantalla de inicio */
+#inicio{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000,#4b0082);
+}
+
+#inicio h1{
+font-size:3rem;
+color:#c77dff;
+margin-bottom:20px;
+}
+
+#inicio button{
+padding:15px 35px;
+font-size:1.2rem;
+background:#8a2be2;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+#inicio button:hover{
+background:#a855f7;
+transform:scale(1.05);
+}
+
+/* Aplicación */
+#app{
+display:none;
+padding:20px;
+}
+
+header{
+text-align:center;
+margin-bottom:20px;
+}
+
+header h1{
+color:#c77dff;
+font-size:2.5rem;
+}
+
+header h2{
+font-size:1.2rem;
+font-weight:normal;
+color:#ddd;
+}
+
+.contenedor{
+max-width:900px;
+margin:auto;
+background:#111;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 20px #6a0dad;
+}
+
+input{
+width:100%;
+padding:12px;
+font-size:18px;
+border:none;
+border-radius:8px;
+margin-bottom:15px;
+background:#222;
+color:white;
+}
+
+.botones{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.integrar{
+background:#8a2be2;
+color:white;
+}
+
+.borrar{
+background:#ff4444;
+color:white;
+}
+
+.historialBtn{
+background:#5e35b1;
+color:white;
+}
+
+.resultado{
+background:#1b1b1b;
+padding:15px;
+border-radius:10px;
+margin-top:10px;
+}
+
+.pasos{
+margin-top:20px;
+background:#1b1b1b;
+padding:15px;
+border-radius:10px;
+}
+
+.pasos h3{
+color:#c77dff;
+margin-bottom:10px;
+}
+
+.pasos li{
+margin-bottom:8px;
+}
+
+#historial{
+margin-top:20px;
+background:#1b1b1b;
+padding:15px;
+border-radius:10px;
+display:none;
+}
+</style>
+</head>
+<body>
+
+<div id="inicio">
+<h1>Integral por Partes</h1>
+<button onclick="entrar()">Entrar</button>
+</div>
+
+<div id="app">
+
+<header>
+<h1>Integral por Partes</h1>
+<h2>José Alan Aranda Sánchez</h2>
+</header>
+
+<div class="contenedor">
+
+<input type="text" id="funcion"
+placeholder="Ejemplo: x*e^x">
+
+<div class="botones">
+<button class="integrar" onclick="integrar()">Integrar por Partes</button>
+<button class="borrar" onclick="borrarTodo()">Borrar</button>
+<button class="historialBtn" onclick="mostrarHistorial()">Mostrar Historial</button>
+</div>
+
+<div class="resultado" id="resultado">
+Resultado aparecerá aquí...
+</div>
+
+<div class="pasos">
+<h3>Procedimiento de Integración por Partes (10 pasos)</h3>
+<ol>
+<li>Identificar la integral a resolver.</li>
+<li>Verificar si es adecuada para integración por partes.</li>
+<li>Seleccionar la función u.</li>
+<li>Seleccionar la función dv.</li>
+<li>Derivar u para obtener du.</li>
+<li>Integrar dv para obtener v.</li>
+<li>Aplicar la fórmula de integración por partes.</li>
+<li>Sustituir los valores de u, du y v.</li>
+<li>Resolver la nueva integral resultante.</li>
+<li>Simplificar y escribir la respuesta final + C.</li>
+</ol>
+</div>
+
+<div id="historial">
+<h3>Historial</h3>
+<ul id="listaHistorial"></ul>
+</div>
+
+</div>
+</div>
+
+<script>
+
+let historial = [];
+
+function entrar(){
+document.getElementById("inicio").style.display="none";
+document.getElementById("app").style.display="block";
+}
+
+function integrar(){
+
+let funcion = document.getElementById("funcion").value;
+
+if(funcion.trim()==""){
+alert("Ingrese una función.");
+return;
+}
+
+let resultado =
+`∫(${funcion})dx
+
+Aplicando integración por partes:
+
+∫u dv = uv - ∫v du
+
+Paso 1: Elegir u.
+Paso 2: Elegir dv.
+Paso 3: Calcular du.
+Paso 4: Calcular v.
+Paso 5: Sustituir en la fórmula.
+
+Resultado simbólico:
+uv - ∫v du + C`;
+
+document.getElementById("resultado").innerText = resultado;
+
+historial.push(funcion);
+actualizarHistorial();
+}
+
+function borrarTodo(){
+document.getElementById("funcion").value="";
+document.getElementById("resultado").innerHTML=
+"Resultado aparecerá aquí...";
+}
+
+function mostrarHistorial(){
+let h = document.getElementById("historial");
+
+if(h.style.display==="none"){
+h.style.display="block";
+}else{
+h.style.display="none";
+}
+}
+
+function actualizarHistorial(){
+
+let lista = document.getElementById("listaHistorial");
+lista.innerHTML="";
+
+historial.forEach((item)=>{
+let li = document.createElement("li");
+li.textContent="∫ " + item + " dx";
+lista.appendChild(li);
+});
+
+}
+</script>
+
+</body>
+</html>
